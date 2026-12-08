@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SEHS IA Proposal Builder</title>
+    <!-- Include jsPDF library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         :root {
             --primary: #0056b3;
@@ -186,6 +188,15 @@
         .back-btn { background-color: #6c757d; }
         .back-btn:hover { background-color: #5a6268; }
 
+        .download-btn { 
+            background-color: var(--secondary); 
+            font-size: 1.3rem; 
+            padding: 15px 30px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .download-btn:hover { background-color: #218838; }
+
         .checkpoint {
             background: #f8f9fa;
             border: 2px dashed var(--secondary);
@@ -262,20 +273,6 @@
             font-size: 0.8rem;
             line-height: 20px;
         }
-
-        #proposalOutput {
-            width: 100%;
-            height: 400px;
-            font-family: monospace;
-            background: #272822;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 4px;
-            display: none;
-            margin-top: 15px;
-            box-sizing: border-box;
-            resize: vertical;
-        }
     </style>
 </head>
 <body>
@@ -321,7 +318,7 @@
                 </div>
                 <div class="timeline-item">
                     <strong>Class 3</strong>
-                    Finalize your proposal, check the rubric, and submit for teacher approval.
+                    Finalize your proposal, download the PDF, and upload it to ManageBac.
                 </div>
             </div>
         </div>
@@ -809,13 +806,13 @@
 
         <div class="nav-buttons">
             <button class="back-btn" onclick="prevStep(11)">Back</button>
-            <button onclick="nextStep(11)" id="btn11" disabled>Next: APA & Final Proposal</button>
+            <button onclick="nextStep(11)" id="btn11" disabled>Next: Download for ManageBac</button>
         </div>
     </div>
 
-    <!-- STEP 12: APA & Proposal -->
+    <!-- STEP 12: APA & PDF Download -->
     <div class="step" id="step12">
-        <h2>Step 12: APA Citation & Final Proposal</h2>
+        <h2>Step 12: APA Citation & Download</h2>
         
         <div class="info-box">
             <h3>APA Style (7th Edition)</h3>
@@ -825,11 +822,10 @@
             <p><strong>Book Example:</strong> Author, A. A. (Year). <em>Title of work</em>. Publisher.</p>
         </div>
 
-        <h3>Generate Your Proposal</h3>
-        <p>Click the button below to compile the data you entered into a text document you can submit to your teacher for approval.</p>
+        <h3>Generate Your PDF</h3>
+        <p>Click the button below to download your completed proposal as a PDF. This file will contain <strong>all the text you have written</strong> in the previous steps, properly formatted and ready for you to upload to ManageBac.</p>
         
-        <button onclick="generateProposal()">Generate My IA Proposal</button>
-        <textarea id="proposalOutput" readonly></textarea>
+        <button class="download-btn" onclick="downloadPDF()">📥 Download PDF for ManageBac</button>
         
         <br><br>
         <p style="text-align: center; font-weight: bold; color: var(--secondary);">You are now ready to start your SEHS IA!</p>
@@ -1002,53 +998,80 @@
         if (state.quizzes.q15.solved) document.getElementById('btn11').disabled = false;
     }
 
-    // --- PROPOSAL GENERATOR ---
-    function generateProposal() {
-        const brainstorm = state.inputs.brainstorm || "[Missing Brainstorming]";
-        const research = state.inputs.researchPaper || "[Missing Research Paper]";
-        const rq = state.inputs.rq || "[Missing Research Question]";
-        const theory = state.inputs.theory || "[Missing Theoretical Framework]";
-        const considerations = state.inputs.considerations || "[Missing Methodological Considerations]";
-
-        const output = `
-=========================================
-SEHS INTERNAL ASSESSMENT PROPOSAL
-=========================================
-
-1. BRAINSTORMING IDEAS:
-${brainstorm}
-
-2. SOURCE RESEARCH:
-${research}
-
-3. FINAL RESEARCH QUESTION & CONTEXT:
-${rq}
-
-4. THEORETICAL FRAMEWORK:
-${theory}
-
-5. METHODOLOGICAL CONSIDERATIONS:
-${considerations}
-
------------------------------------------
-Student Declaration:
-I confirm that this proposal outlines an individual investigation 
-that involves the collection and analysis of quantitative data. 
-I understand the requirements regarding academic integrity and 
-collaboration.
-
-Word Count Limit: 3200 words.
-Remember to include your Personal Code on the final report!
-=========================================
-        `;
-
-        const outputBox = document.getElementById('proposalOutput');
-        outputBox.value = output;
-        outputBox.style.display = 'block';
+    // --- PDF GENERATOR ---
+    function downloadPDF() {
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
         
-        outputBox.select();
-        document.execCommand('copy');
-        alert("Proposal Generated and Copied to Clipboard!");
+        // Setup formatting variables
+        const margin = 15;
+        const pageWidth = doc.internal.pageSize.width;
+        const pageHeight = doc.internal.pageSize.height;
+        const maxLineWidth = pageWidth - (margin * 2);
+        let y = 20; // Starting Y position
+        const lineHeight = 7;
+
+        // Helper function to add text, handle word wrap, and auto-page breaks
+        function addText(text, fontSize, isBold = false, color = [0, 0, 0]) {
+            doc.setFontSize(fontSize);
+            doc.setFont("helvetica", isBold ? "bold" : "normal");
+            doc.setTextColor(color[0], color[1], color[2]);
+            
+            // Split text to fit the page width
+            const splitText = doc.splitTextToSize(text, maxLineWidth);
+            
+            for (let i = 0; i < splitText.length; i++) {
+                // Check if we need a new page
+                if (y > pageHeight - 20) {
+                    doc.addPage();
+                    y = 20; // Reset Y position
+                }
+                doc.text(splitText[i], margin, y);
+                y += lineHeight;
+            }
+            y += 5; // Add extra space after the text block
+        }
+
+        // --- Build the PDF Content ---
+        
+        // Header
+        addText("SEHS Internal Assessment Proposal", 18, true, [0, 86, 179]);
+        addText("Name / Personal Code: _______________________", 12);
+        addText("Date: _______________________", 12);
+        y += 5;
+
+        // Section 1
+        addText("1. Brainstorming Ideas", 14, true, [40, 167, 69]);
+        addText(state.inputs.brainstorm || "N/A", 11);
+
+        // Section 2
+        addText("2. Source Research", 14, true, [40, 167, 69]);
+        addText(state.inputs.researchPaper || "N/A", 11);
+
+        // Section 3
+        addText("3. Final Research Question & Context", 14, true, [40, 167, 69]);
+        addText(state.inputs.rq || "N/A", 11);
+
+        // Section 4
+        addText("4. Theoretical Framework", 14, true, [40, 167, 69]);
+        addText(state.inputs.theory || "N/A", 11);
+
+        // Section 5
+        addText("5. Methodological Considerations", 14, true, [40, 167, 69]);
+        addText(state.inputs.considerations || "N/A", 11);
+
+        // Declaration
+        if (y > pageHeight - 60) { doc.addPage(); y = 20; } // Ensure declaration isn't cut off
+        y += 10;
+        addText("Student Declaration:", 12, true);
+        addText("I confirm that this proposal outlines an individual investigation that involves the collection and analysis of quantitative data. I understand the requirements regarding academic integrity and collaboration. I confirm this is my own work.", 11);
+        y += 15;
+        addText("Signature: _______________________", 12);
+        addText("Word Count Limit: 3200 words maximum.", 10, false, [150, 150, 150]);
+
+        // Save the PDF
+        doc.save("SEHS_IA_Proposal.pdf");
     }
 </script>
 
