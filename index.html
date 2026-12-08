@@ -170,9 +170,14 @@
         }
 
         .question-block {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             padding-bottom: 15px;
             border-bottom: 1px solid var(--border);
+        }
+        .question-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
         }
 
         .question-header {
@@ -441,13 +446,15 @@
         </div>
 
         <div class="checkpoint">
-            <div class="question-header">
-                <h3>Checkpoint: Collaboration</h3>
-                <span class="attempts-badge" id="attempts-q9">Attempts: 0</span>
+            <div class="question-block" id="block-q9">
+                <div class="question-header">
+                    <h3>Checkpoint: Collaboration</h3>
+                    <span class="attempts-badge" id="attempts-q9">Attempts: 0</span>
+                </div>
+                <p>True or False: If my group collects data together, we can write the methodology section together and submit the exact same document.</p>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q9')">True</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q9')">False</div>
             </div>
-            <p>True or False: If my group collects data together, we can write the methodology section together and submit the exact same document.</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q9')">True</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q9')">False</div>
         </div>
 
         <div class="nav-buttons">
@@ -522,26 +529,28 @@
         </div>
 
         <div class="checkpoint">
-            <div class="question-header">
-                <h3>Checkpoint: Structure & Grading</h3>
-                <span class="attempts-badge" id="attempts-q10">Attempts: 0</span>
+            <div class="question-block" id="block-q10">
+                <div class="question-header">
+                    <h3>Checkpoint: Structure & Grading</h3>
+                    <span class="attempts-badge" id="attempts-q10">Attempts: 0</span>
+                </div>
+                <p>1. Which criterion assesses how well you critiqued your methodology and suggested improvements?</p>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion A</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion B</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion C</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q10')">Criterion D</div>
             </div>
-            <p>1. Which criterion assesses how well you critiqued your methodology and suggested improvements?</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion A</div>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion B</div>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion C</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q10')">Criterion D</div>
-        </div>
 
-        <div class="checkpoint">
-            <div class="question-header">
-                <h3>Checkpoint: Grading Bands</h3>
-                <span class="attempts-badge" id="attempts-q11">Attempts: 0</span>
+            <div class="question-block" id="block-q11">
+                <div class="question-header">
+                    <h3>Checkpoint: Grading Bands</h3>
+                    <span class="attempts-badge" id="attempts-q11">Attempts: 0</span>
+                </div>
+                <p>2. If your conclusion is stated but not supported by the analysis presented, which mark band are you likely in?</p>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q11')">1-2 marks</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q11')">3-4 marks</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q11')">5-6 marks</div>
             </div>
-            <p>2. If your conclusion is stated but not supported by the analysis presented, which mark band are you likely in?</p>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q11')">1-2 marks</div>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q11')">3-4 marks</div>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q11')">5-6 marks</div>
         </div>
 
         <div class="nav-buttons">
@@ -647,13 +656,15 @@
         <textarea id="considerationsInput" placeholder="Draft your methodological considerations here..." rows="4" oninput="saveInput('considerations', this.value)"></textarea>
 
         <div class="checkpoint">
-            <div class="question-header">
-                <h3>Checkpoint: Research Questions</h3>
-                <span class="attempts-badge" id="attempts-q12">Attempts: 0</span>
+            <div class="question-block" id="block-q12">
+                <div class="question-header">
+                    <h3>Checkpoint: Research Questions</h3>
+                    <span class="attempts-badge" id="attempts-q12">Attempts: 0</span>
+                </div>
+                <p>Which of the following is a strong Research Question for the SEHS IA?</p>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q12')">Does caffeine affect sprinting?</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q12')">The effect of 200mg caffeine ingestion 30 minutes prior to exercise on 100m sprint times in 16-18-year-old male athletes.</div>
             </div>
-            <p>Which of the following is a strong Research Question for the SEHS IA?</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q12')">Does caffeine affect sprinting?</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q12')">The effect of 200mg caffeine ingestion 30 minutes prior to exercise on 100m sprint times in 16-18-year-old male athletes.</div>
         </div>
 
         <div class="nav-buttons">
@@ -679,13 +690,15 @@
         </div>
 
         <div class="checkpoint">
-            <div class="question-header">
-                <h3>Checkpoint: Null Hypothesis</h3>
-                <span class="attempts-badge" id="attempts-q13">Attempts: 0</span>
+            <div class="question-block" id="block-q13">
+                <div class="question-header">
+                    <h3>Checkpoint: Null Hypothesis</h3>
+                    <span class="attempts-badge" id="attempts-q13">Attempts: 0</span>
+                </div>
+                <p>If your statistical test shows a p-value of 0.04 (which is less than 0.05), what do you do with the Null Hypothesis?</p>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q13')">Accept the Null Hypothesis</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q13')">Reject the Null Hypothesis</div>
             </div>
-            <p>If your statistical test shows a p-value of 0.04 (which is less than 0.05), what do you do with the Null Hypothesis?</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q13')">Accept the Null Hypothesis</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q13')">Reject the Null Hypothesis</div>
         </div>
 
         <div class="nav-buttons">
@@ -709,13 +722,15 @@
         </div>
 
         <div class="checkpoint">
-            <div class="question-header">
-                <h3>Checkpoint: Evaluation</h3>
-                <span class="attempts-badge" id="attempts-q14">Attempts: 0</span>
+            <div class="question-block" id="block-q14">
+                <div class="question-header">
+                    <h3>Checkpoint: Evaluation</h3>
+                    <span class="attempts-badge" id="attempts-q14">Attempts: 0</span>
+                </div>
+                <p>Identify if the following is a Weakness or a Limitation: "Only testing males aged 16-18 means the results cannot be applied to females or older athletes."</p>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q14')">Weakness</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q14')">Limitation</div>
             </div>
-            <p>Identify if the following is a Weakness or a Limitation: "Only testing males aged 16-18 means the results cannot be applied to females or older athletes."</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q14')">Weakness</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q14')">Limitation</div>
         </div>
 
         <div class="nav-buttons">
