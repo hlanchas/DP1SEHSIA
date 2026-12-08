@@ -96,6 +96,37 @@
             margin: 20px 0;
         }
 
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        @media (max-width: 600px) { .test-grid { grid-template-columns: 1fr; } }
+
+        .test-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .test-card strong { color: var(--primary); display: block; margin-bottom: 5px; }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+        .rubric-table th, .rubric-table td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+        .rubric-table th { background: var(--primary); color: white; }
+        .rubric-table tr:nth-child(even) { background: #f8f9fa; }
+
         input[type="text"], textarea, select {
             width: 100%;
             padding: 10px;
@@ -107,6 +138,12 @@
             box-sizing: border-box;
         }
 
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
         button {
             background-color: var(--primary);
             color: white;
@@ -116,11 +153,13 @@
             border-radius: 4px;
             cursor: pointer;
             transition: background 0.3s;
-            margin-top: 10px;
         }
 
         button:hover { background-color: #004494; }
         button:disabled { background-color: #ccc; cursor: not-allowed; }
+        
+        .back-btn { background-color: #6c757d; }
+        .back-btn:hover { background-color: #5a6268; }
 
         .checkpoint {
             background: #f8f9fa;
@@ -237,8 +276,11 @@
             <h3>Why is this important?</h3>
             <p>In a standard classroom lab, everyone follows the exact same recipe to get the exact same result. The IA is different. It is <em>yours</em>. You get to choose the topic, and you get to prove that you can follow the scientific method from start to finish. This is what real researchers do.</p>
         </div>
-
-        <button onclick="nextStep(1)">Next: Why Variables & Hypotheses?</button>
+        
+        <div class="nav-buttons">
+            <span></span>
+            <button onclick="nextStep(1)">Next: Variables & Hypotheses</button>
+        </div>
     </div>
 
     <!-- STEP 2: The Scientific Method -->
@@ -266,11 +308,21 @@
             <p><strong>Why the Null?</strong> In science, we assume no effect until proven otherwise. If our statistical tests show a significant difference, we <em>reject</em> the Null Hypothesis and <em>accept</em> the Alternative. If there is no significant difference, we <em>accept</em> the Null.</p>
         </div>
 
-        <div class="checkpoint">
-            <h3>Checkpoint: Variables & Hypotheses Mastery</h3>
-            <p><em>Scenario: You want to test if a 10-minute dynamic warm-up affects vertical jump height in basketball players.</em></p>
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(2)">Back</button>
+            <button onclick="nextStep(2)">Next: Check Your Understanding</button>
+        </div>
+    </div>
 
-            <!-- Q1 -->
+    <!-- STEP 3: Variables & Hypotheses Quiz -->
+    <div class="step" id="step3">
+        <h2>Step 3: Variables & Hypotheses Mastery</h2>
+        <p>Read the scenarios and identify the correct parts of the experiment. You must answer all correctly to proceed.</p>
+
+        <div class="checkpoint">
+            <h3>Scenario 1: Vertical Jump</h3>
+            <p><em>You want to test if a 10-minute dynamic warm-up affects vertical jump height in basketball players.</em></p>
+
             <div class="question-block" id="block-q1">
                 <div class="question-header">
                     <p><strong>1. What is the Independent Variable (IV)?</strong></p>
@@ -281,7 +333,6 @@
                 <div class="quiz-option" onclick="checkQuiz(this, false, 'q1')">The time of day the test is done</div>
             </div>
 
-            <!-- Q2 -->
             <div class="question-block" id="block-q2">
                 <div class="question-header">
                     <p><strong>2. What is the Dependent Variable (DV)?</strong></p>
@@ -292,7 +343,6 @@
                 <div class="quiz-option" onclick="checkQuiz(this, false, 'q2')">The basketball players</div>
             </div>
 
-            <!-- Q3 -->
             <div class="question-block" id="block-q3">
                 <div class="question-header">
                     <p><strong>3. Which of the following is a Control Variable?</strong></p>
@@ -303,7 +353,6 @@
                 <div class="quiz-option" onclick="checkQuiz(this, true, 'q3')">The time of day the test is performed</div>
             </div>
 
-            <!-- Q4 -->
             <div class="question-block" id="block-q4">
                 <div class="question-header">
                     <p><strong>4. What is the Null Hypothesis (H0)?</strong></p>
@@ -313,25 +362,67 @@
                 <div class="quiz-option" onclick="checkQuiz(this, false, 'q4')">The dynamic warm-up will significantly increase vertical jump height.</div>
                 <div class="quiz-option" onclick="checkQuiz(this, false, 'q4')">Vertical jump height depends on the warm-up routine.</div>
             </div>
+        </div>
 
-            <!-- Q5 -->
+        <div class="checkpoint">
+            <h3>Scenario 2: Music and Heart Rate</h3>
+            <p><em>You want to know if listening to fast-tempo music (140 bpm) during a 10-minute run affects heart rate compared to slow-tempo music (80 bpm).</em></p>
+
             <div class="question-block" id="block-q5">
                 <div class="question-header">
-                    <p><strong>5. What is the Alternative Hypothesis (H1)?</strong></p>
+                    <p><strong>5. What is the Independent Variable (IV)?</strong></p>
                     <span class="attempts-badge" id="attempts-q5">Attempts: 0</span>
                 </div>
-                <div class="quiz-option" onclick="checkQuiz(this, false, 'q5')">The dynamic warm-up will have no significant effect on vertical jump height.</div>
-                <div class="quiz-option" onclick="checkQuiz(this, true, 'q5')">The dynamic warm-up will significantly increase vertical jump height.</div>
-                <div class="quiz-option" onclick="checkQuiz(this, false, 'q5')">Basketball players jump higher than volleyball players.</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q5')">Heart rate</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q5')">The tempo of the music</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q5')">The 10-minute run</div>
+            </div>
+
+            <div class="question-block" id="block-q6">
+                <div class="question-header">
+                    <p><strong>6. What is the Dependent Variable (DV)?</strong></p>
+                    <span class="attempts-badge" id="attempts-q6">Attempts: 0</span>
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q6')">Heart rate</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q6')">The tempo of the music</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q6')">The length of the run</div>
+            </div>
+
+            <div class="question-block" id="block-q7">
+                <div class="question-header">
+                    <p><strong>7. Which of these is the Alternative Hypothesis (H1)?</strong></p>
+                    <span class="attempts-badge" id="attempts-q7">Attempts: 0</span>
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q7')">Music tempo has no effect on heart rate.</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q7')">Listening to fast-tempo music will significantly increase heart rate compared to slow-tempo music.</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q7')">Heart rate will be the same for everyone.</div>
             </div>
         </div>
 
-        <button onclick="nextStep(2)" id="btn2" disabled>Next: The SEHS IA Rules</button>
+        <div class="checkpoint">
+            <h3>Scenario 3: Hydration and Grip Strength</h3>
+            <p><em>A researcher wants to see if dehydration affects grip strength. Participants perform a grip strength test before and after a 45-minute sauna session.</em></p>
+            
+            <div class="question-block" id="block-q8">
+                <div class="question-header">
+                    <p><strong>8. What is the Control Variable (or lack thereof)?</strong></p>
+                    <span class="attempts-badge" id="attempts-q8">Attempts: 0</span>
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q8')">The sauna temperature</div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'q8')">The hydration status of the participants before the test</div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'q8')">The grip strength</div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(3)">Back</button>
+            <button onclick="nextStep(3)" id="btn3" disabled>Next: The IA Rules</button>
+        </div>
     </div>
 
-    <!-- STEP 3: The Rules -->
-    <div class="step" id="step3">
-        <h2>Step 3: The SEHS IA Requirements</h2>
+    <!-- STEP 4: The Rules -->
+    <div class="step" id="step4">
+        <h2>Step 4: The SEHS IA Requirements</h2>
         <p>Now that you understand the science, here are the strict rules from the IB.</p>
         
         <div class="warning-box">
@@ -352,20 +443,190 @@
         <div class="checkpoint">
             <div class="question-header">
                 <h3>Checkpoint: Collaboration</h3>
-                <span class="attempts-badge" id="attempts-q6">Attempts: 0</span>
+                <span class="attempts-badge" id="attempts-q9">Attempts: 0</span>
             </div>
             <p>True or False: If my group collects data together, we can write the methodology section together and submit the exact same document.</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q6')">True</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q6')">False</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q9')">True</div>
+            <div class="quiz-option" onclick="checkQuiz(this, true, 'q9')">False</div>
         </div>
 
-        <button onclick="nextStep(3)" id="btn3" disabled>Next: Criterion A (Research Design)</button>
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(4)">Back</button>
+            <button onclick="nextStep(4)" id="btn4" disabled>Next: Structure & Grading</button>
+        </div>
     </div>
 
-    <!-- STEP 4: Criterion A -->
-    <div class="step" id="step4">
-        <h2>Step 4: Criterion A - Research Design (6 Marks)</h2>
-        <p>This criterion assesses your methodology. For full marks, someone else must be able to reproduce your exact experiment just by reading your report.</p>
+    <!-- STEP 5: Structure & Grading -->
+    <div class="step" id="step5">
+        <h2>Step 5: The Structure & How You Are Graded</h2>
+        <p>Your report must follow a specific structure. Understanding this structure is the key to getting a high grade.</p>
+
+        <h3>📝 The Standard SEHS IA Structure</h3>
+        <table class="rubric-table">
+            <tr>
+                <th>Section</th>
+                <th>What goes in it</th>
+                <th>Why it matters (The "So What?")</th>
+            </tr>
+            <tr>
+                <td><strong>1. Introduction & Background</strong></td>
+                <td>Your RQ, background theory, and why this topic is important.</td>
+                <td>Sets the scene. Shows the examiner you actually understand the physiology, not just the numbers.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Methodology</strong></td>
+                <td>Variables, materials, step-by-step procedure, and ethical considerations.</td>
+                <td>Proves your experiment is fair and repeatable. If someone else can't replicate it, it's not good science.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Data Collection & Processing</strong></td>
+                <td>Raw data tables, calculations (means, SD), graphs with error bars, and uncertainties.</td>
+                <td>Turns raw numbers into evidence. This is where you show you can handle data like a real researcher.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Conclusion</strong></td>
+                <td>Answer your RQ, accept/reject the null hypothesis, compare to theory, and state practical implications.</td>
+                <td>This is the "so what?"—it answers the question you asked at the very beginning.</td>
+            </tr>
+            <tr>
+                <td><strong>5. Evaluation</strong></td>
+                <td>Weaknesses, limitations, and specific improvements.</td>
+                <td>Shows critical thinking. Real scientists know their experiment isn't perfect. You must prove you know the flaws.</td>
+            </tr>
+            <tr>
+                <td><strong>6. References</strong></td>
+                <td>APA-style bibliography of all sources used.</td>
+                <td>Proves academic honesty. Failing to do this is academic malpractice.</td>
+            </tr>
+        </table>
+
+        <h3>📊 How You Are Graded (Total: 24 Marks)</h3>
+        <p>Your teacher grades your report internally, and the IB externally moderates it. There are four criteria, each worth <strong>6 marks</strong>:</p>
+        <ul>
+            <li><strong>Criterion A: Research Design (6 Marks)</strong> - How well you communicated your methodology.</li>
+            <li><strong>Criterion B: Data Analysis (6 Marks)</strong> - How clearly and precisely you recorded, processed, and presented data.</li>
+            <li><strong>Criterion C: Conclusion (6 Marks)</strong> - How well you answered your RQ using your data and scientific context.</li>
+            <li><strong>Criterion D: Evaluation (6 Marks)</strong> - How well you critiqued your methodology and suggested improvements.</li>
+        </ul>
+
+        <div class="info-box">
+            <h3>How the Marks Work (The Level Descriptors)</h3>
+            <p>For each criterion, your teacher uses a "best-fit" approach:</p>
+            <ul>
+                <li><strong>0 marks:</strong> You didn't reach the standard.</li>
+                <li><strong>1-2 marks:</strong> You <em>state</em> things but there is no detail or context.</li>
+                <li><strong>3-4 marks:</strong> You <em>describe</em> things but there are some significant omissions or inaccuracies.</li>
+                <li><strong>5-6 marks:</strong> You <em>explain</em> and <em>justify</em> everything precisely and accurately.</li>
+            </ul>
+            <p><em>Note: Teachers don't give half marks (like 4.5). They award whole numbers only.</em></p>
+        </div>
+
+        <div class="checkpoint">
+            <div class="question-header">
+                <h3>Checkpoint: Structure & Grading</h3>
+                <span class="attempts-badge" id="attempts-q10">Attempts: 0</span>
+            </div>
+            <p>1. Which criterion assesses how well you critiqued your methodology and suggested improvements?</p>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion A</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion B</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q10')">Criterion C</div>
+            <div class="quiz-option" onclick="checkQuiz(this, true, 'q10')">Criterion D</div>
+        </div>
+
+        <div class="checkpoint">
+            <div class="question-header">
+                <h3>Checkpoint: Grading Bands</h3>
+                <span class="attempts-badge" id="attempts-q11">Attempts: 0</span>
+            </div>
+            <p>2. If your conclusion is stated but not supported by the analysis presented, which mark band are you likely in?</p>
+            <div class="quiz-option" onclick="checkQuiz(this, true, 'q11')">1-2 marks</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q11')">3-4 marks</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q11')">5-6 marks</div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(5)">Back</button>
+            <button onclick="nextStep(5)" id="btn5" disabled>Next: What Can I Test?</button>
+        </div>
+    </div>
+
+    <!-- STEP 6: Fitness & Psychological Tests -->
+    <div class="step" id="step6">
+        <h2>Step 6: What Can I Test?</h2>
+        <p>You need to measure something specific. Here are common SEHS tests you can use as your Dependent Variable (DV), or you can use them to manipulate an Independent Variable (IV).</p>
+
+        <h3>🏃 Physical Fitness Tests</h3>
+        <div class="test-grid">
+            <div class="test-card">
+                <strong>Agility: Illinois Agility Test</strong>
+                Measures speed and coordination through a cone course.
+            </div>
+            <div class="test-card">
+                <strong>Power: Vertical Jump Test</strong>
+                Measures explosive leg power (e.g., Sargent Jump).
+            </div>
+            <div class="test-card">
+                <strong>Strength: Grip Dynamometer</strong>
+                Measures maximum isometric strength of the forearm.
+            </div>
+            <div class="test-card">
+                <strong>Aerobic Capacity: 20m Multistage Fitness Test</strong>
+                The "Beep Test" to estimate VO2 Max.
+            </div>
+            <div class="test-card">
+                <strong>Flexibility: Sit and Reach Test</strong>
+                Measures the flexibility of the lower back and hamstrings.
+            </div>
+            <div class="test-card">
+                <strong>Speed: 10m/30m Sprint Test</strong>
+                Measures acceleration and maximum velocity.
+            </div>
+        </div>
+
+        <h3 style="margin-top: 30px;">🧠 Psychological & Physiological Tests</h3>
+        <div class="test-grid">
+            <div class="test-card">
+                <strong>RPE: Borg Rating of Perceived Exertion</strong>
+                A scale (6-20) to measure how hard a participant feels they are working.
+            </div>
+            <div class="test-card">
+                <strong>Mood: BRUMS (Brunel Mood Scale)</strong>
+                A questionnaire measuring tension, depression, anger, vigour, fatigue, and confusion.
+            </div>
+            <div class="test-card">
+                <strong>Anxiety: CSAI-2</strong>
+                Competitive State Anxiety Inventory (cognitive and somatic anxiety).
+            </div>
+            <div class="test-card">
+                <strong>Heart Rate (HR)</strong>
+                Measure via chest strap or pulse oximeter. Great for measuring physiological response.
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(6)">Back</button>
+            <button onclick="nextStep(6)">Next: Brainstorming Ideas</button>
+        </div>
+    </div>
+
+    <!-- STEP 7: Brainstorming -->
+    <div class="step" id="step7">
+        <h2>Step 7: Brainstorming Ideas</h2>
+        <p>Now that you know what variables and tests are available, take a moment to jot down some ideas. Don't worry about making them perfect yet—just list 2 or 3 combinations of Independent and Dependent variables you are interested in.</p>
+        <p><em>Example: "I want to test how drinking beetroot juice (IV) affects 20m sprint speed (DV)."</em></p>
+        
+        <textarea id="brainstormInput" placeholder="1. I want to test how...&#10;2. What happens to [DV] when I change [IV]...&#10;3. Does [IV] impact [DV]..." rows="6" oninput="saveInput('brainstorm', this.value)"></textarea>
+
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(7)">Back</button>
+            <button onclick="nextStep(7)">Next: Writing Your Research Design</button>
+        </div>
+    </div>
+
+    <!-- STEP 8: Criterion A -->
+    <div class="step" id="step8">
+        <h2>Step 8: Criterion A - Research Design (6 Marks)</h2>
+        <p>Now, select your best idea and turn it into a formal proposal. This section is assessed on how well you communicate your methodology. For full marks, someone else must be able to reproduce your exact experiment.</p>
 
         <h3>1. The Research Question (RQ)</h3>
         <p>Your RQ must be specific. It needs to include your IV, DV, and the specific population/context.</p>
@@ -388,19 +649,22 @@
         <div class="checkpoint">
             <div class="question-header">
                 <h3>Checkpoint: Research Questions</h3>
-                <span class="attempts-badge" id="attempts-q7">Attempts: 0</span>
+                <span class="attempts-badge" id="attempts-q12">Attempts: 0</span>
             </div>
             <p>Which of the following is a strong Research Question for the SEHS IA?</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q7')">Does caffeine affect sprinting?</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q7')">The effect of 200mg caffeine ingestion 30 minutes prior to exercise on 100m sprint times in 16-18-year-old male athletes.</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q12')">Does caffeine affect sprinting?</div>
+            <div class="quiz-option" onclick="checkQuiz(this, true, 'q12')">The effect of 200mg caffeine ingestion 30 minutes prior to exercise on 100m sprint times in 16-18-year-old male athletes.</div>
         </div>
 
-        <button onclick="nextStep(4)" id="btn4" disabled>Next: Criterion B (Data Analysis)</button>
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(8)">Back</button>
+            <button onclick="nextStep(8)" id="btn8" disabled>Next: Data Analysis & Conclusion</button>
+        </div>
     </div>
 
-    <!-- STEP 5: Criterion B & C -->
-    <div class="step" id="step5">
-        <h2>Step 5: Data Analysis (6 Marks) & Conclusion (6 Marks)</h2>
+    <!-- STEP 9: Criterion B & C -->
+    <div class="step" id="step9">
+        <h2>Step 9: Data Analysis (6 Marks) & Conclusion (6 Marks)</h2>
         
         <div class="info-box">
             <h3>Data Analysis (Criterion B)</h3>
@@ -417,19 +681,22 @@
         <div class="checkpoint">
             <div class="question-header">
                 <h3>Checkpoint: Null Hypothesis</h3>
-                <span class="attempts-badge" id="attempts-q8">Attempts: 0</span>
+                <span class="attempts-badge" id="attempts-q13">Attempts: 0</span>
             </div>
             <p>If your statistical test shows a p-value of 0.04 (which is less than 0.05), what do you do with the Null Hypothesis?</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q8')">Accept the Null Hypothesis</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q8')">Reject the Null Hypothesis</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q13')">Accept the Null Hypothesis</div>
+            <div class="quiz-option" onclick="checkQuiz(this, true, 'q13')">Reject the Null Hypothesis</div>
         </div>
 
-        <button onclick="nextStep(5)" id="btn5" disabled>Next: Criterion D (Evaluation)</button>
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(9)">Back</button>
+            <button onclick="nextStep(9)" id="btn9" disabled>Next: Evaluation</button>
+        </div>
     </div>
 
-    <!-- STEP 6: Criterion D -->
-    <div class="step" id="step6">
-        <h2>Step 6: Criterion D - Evaluation (6 Marks)</h2>
+    <!-- STEP 10: Criterion D -->
+    <div class="step" id="step10">
+        <h2>Step 10: Criterion D - Evaluation (6 Marks)</h2>
         <p>You must critique your own experiment.</p>
         
         <div class="info-box">
@@ -444,19 +711,22 @@
         <div class="checkpoint">
             <div class="question-header">
                 <h3>Checkpoint: Evaluation</h3>
-                <span class="attempts-badge" id="attempts-q9">Attempts: 0</span>
+                <span class="attempts-badge" id="attempts-q14">Attempts: 0</span>
             </div>
             <p>Identify if the following is a Weakness or a Limitation: "Only testing males aged 16-18 means the results cannot be applied to females or older athletes."</p>
-            <div class="quiz-option" onclick="checkQuiz(this, false, 'q9')">Weakness</div>
-            <div class="quiz-option" onclick="checkQuiz(this, true, 'q9')">Limitation</div>
+            <div class="quiz-option" onclick="checkQuiz(this, false, 'q14')">Weakness</div>
+            <div class="quiz-option" onclick="checkQuiz(this, true, 'q14')">Limitation</div>
         </div>
 
-        <button onclick="nextStep(6)" id="btn6" disabled>Next: APA Citation & Proposal</button>
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(10)">Back</button>
+            <button onclick="nextStep(10)" id="btn10" disabled>Next: APA & Final Proposal</button>
+        </div>
     </div>
 
-    <!-- STEP 7: APA & Proposal -->
-    <div class="step" id="step7">
-        <h2>Step 7: APA Citation & Final Proposal</h2>
+    <!-- STEP 11: APA & Proposal -->
+    <div class="step" id="step11">
+        <h2>Step 11: APA Citation & Final Proposal</h2>
         
         <div class="info-box">
             <h3>APA Style (7th Edition)</h3>
@@ -467,20 +737,25 @@
         </div>
 
         <h3>Generate Your Proposal</h3>
-        <p>Click the button below to compile the data you entered in Step 4 into a text document you can submit to your teacher for approval.</p>
+        <p>Click the button below to compile the data you entered into a text document you can submit to your teacher for approval.</p>
         
         <button onclick="generateProposal()">Generate My IA Proposal</button>
         <textarea id="proposalOutput" readonly></textarea>
         
         <br><br>
         <p style="text-align: center; font-weight: bold; color: var(--secondary);">You are now ready to start your SEHS IA!</p>
+
+        <div class="nav-buttons">
+            <button class="back-btn" onclick="prevStep(11)">Back</button>
+            <span></span>
+        </div>
     </div>
 
 </div>
 
 <script>
     // --- STATE MANAGEMENT & LOCAL STORAGE ---
-    const totalSteps = 7;
+    const totalSteps = 11;
 
     const defaultState = {
         currentStep: 1,
@@ -489,9 +764,11 @@
             q3: { solved: false, attempts: 0 }, q4: { solved: false, attempts: 0 },
             q5: { solved: false, attempts: 0 }, q6: { solved: false, attempts: 0 },
             q7: { solved: false, attempts: 0 }, q8: { solved: false, attempts: 0 },
-            q9: { solved: false, attempts: 0 }
+            q9: { solved: false, attempts: 0 }, q10: { solved: false, attempts: 0 },
+            q11: { solved: false, attempts: 0 }, q12: { solved: false, attempts: 0 },
+            q13: { solved: false, attempts: 0 }, q14: { solved: false, attempts: 0 }
         },
-        inputs: { rq: "", theory: "", considerations: "" }
+        inputs: { rq: "", theory: "", considerations: "", brainstorm: "" }
     };
 
     let state = JSON.parse(localStorage.getItem('sehsIAState')) || JSON.parse(JSON.stringify(defaultState));
@@ -518,6 +795,7 @@
         document.getElementById('rqInput').value = state.inputs.rq;
         document.getElementById('theoryInput').value = state.inputs.theory;
         document.getElementById('considerationsInput').value = state.inputs.considerations;
+        document.getElementById('brainstormInput').value = state.inputs.brainstorm;
 
         // Restore Quizzes & Attempts
         for (let qId in state.quizzes) {
@@ -566,6 +844,12 @@
         showStep(state.currentStep);
     }
 
+    function prevStep(currentStepNum) {
+        state.currentStep = currentStepNum - 1;
+        saveState();
+        showStep(state.currentStep);
+    }
+
     // --- QUIZ LOGIC ---
     function checkQuiz(element, isCorrect, qId) {
         if (state.quizzes[qId].solved) return;
@@ -599,24 +883,29 @@
 
     // --- BUTTON UNLOCKING LOGIC ---
     function checkStepCompletion() {
-        // Step 1 has no quiz, button is always active
-        
-        // Step 2 requires Q1-Q5
-        if (state.quizzes.q1.solved && state.quizzes.q2.solved && state.quizzes.q3.solved && state.quizzes.q4.solved && state.quizzes.q5.solved) {
-            document.getElementById('btn2').disabled = false;
+        // Step 3 requires Q1-Q8
+        if (state.quizzes.q1.solved && state.quizzes.q2.solved && state.quizzes.q3.solved && 
+            state.quizzes.q4.solved && state.quizzes.q5.solved && state.quizzes.q6.solved && 
+            state.quizzes.q7.solved && state.quizzes.q8.solved) {
+            document.getElementById('btn3').disabled = false;
         }
-        // Step 3 requires Q6
-        if (state.quizzes.q6.solved) document.getElementById('btn3').disabled = false;
-        // Step 4 requires Q7
-        if (state.quizzes.q7.solved) document.getElementById('btn4').disabled = false;
-        // Step 5 requires Q8
-        if (state.quizzes.q8.solved) document.getElementById('btn5').disabled = false;
-        // Step 6 requires Q9
-        if (state.quizzes.q9.solved) document.getElementById('btn6').disabled = false;
+        // Step 4 requires Q9
+        if (state.quizzes.q9.solved) document.getElementById('btn4').disabled = false;
+        
+        // Step 5 requires Q10 & Q11
+        if (state.quizzes.q10.solved && state.quizzes.q11.solved) document.getElementById('btn5').disabled = false;
+
+        // Step 8 requires Q12
+        if (state.quizzes.q12.solved) document.getElementById('btn8').disabled = false;
+        // Step 9 requires Q13
+        if (state.quizzes.q13.solved) document.getElementById('btn9').disabled = false;
+        // Step 10 requires Q14
+        if (state.quizzes.q14.solved) document.getElementById('btn10').disabled = false;
     }
 
     // --- PROPOSAL GENERATOR ---
     function generateProposal() {
+        const brainstorm = state.inputs.brainstorm || "[Missing Brainstorming]";
         const rq = state.inputs.rq || "[Missing Research Question]";
         const theory = state.inputs.theory || "[Missing Theoretical Framework]";
         const considerations = state.inputs.considerations || "[Missing Methodological Considerations]";
@@ -626,13 +915,16 @@
 SEHS INTERNAL ASSESSMENT PROPOSAL
 =========================================
 
-1. RESEARCH QUESTION & CONTEXT:
+1. BRAINSTORMING IDEAS:
+${brainstorm}
+
+2. FINAL RESEARCH QUESTION & CONTEXT:
 ${rq}
 
-2. THEORETICAL FRAMEWORK:
+3. THEORETICAL FRAMEWORK:
 ${theory}
 
-3. METHODOLOGICAL CONSIDERATIONS:
+4. METHODOLOGICAL CONSIDERATIONS:
 ${considerations}
 
 -----------------------------------------
